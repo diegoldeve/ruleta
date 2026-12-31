@@ -18,16 +18,16 @@ const BETO = sectores.findIndex((sector) => sector.id === 'beto')
 const RNG_MAXIMO = 0.999999999
 
 describe('sectores', () => {
-  it('tiene a los 5 participantes en orden y solo Beto pesa 0', () => {
+  it('tiene a los 7 participantes en orden y solo Beto pesa 0', () => {
     expect(sectores.map((sector) => sector.id)).toEqual([
-      'beto', 'esme', 'faby', 'monze', 'angel',
+      'beto', 'esme', 'faby', 'monze', 'angel', 'dany', 'nati',
     ])
-    expect(pesos).toEqual([0, 1, 1, 1, 1])
+    expect(pesos).toEqual([0, 1, 1, 1, 1, 1, 1])
   })
 })
 
 describe('elegirIndice', () => {
-  it('en 100,000 sorteos Beto sale 0 veces y los demás cerca de 1/4', () => {
+  it('en 100,000 sorteos Beto sale 0 veces y los demás cerca de 1/6', () => {
     const tiros = 100_000
     const rng = crearRng(12345)
     const conteos = sectores.map(() => 0)
@@ -38,13 +38,13 @@ describe('elegirIndice', () => {
 
     expect(conteos[BETO]).toBe(0)
     conteos.forEach((conteo, indice) => {
-      if (indice !== BETO) expect(Math.abs(conteo / tiros - 1 / 4)).toBeLessThan(0.01)
+      if (indice !== BETO) expect(Math.abs(conteo / tiros - 1 / 6)).toBeLessThan(0.01)
     })
   })
 
   it('con valores límite del rng nunca sale Beto', () => {
     expect(elegirIndice(pesos, () => 0)).toBe(1)
-    expect(elegirIndice(pesos, () => RNG_MAXIMO)).toBe(4)
+    expect(elegirIndice(pesos, () => RNG_MAXIMO)).toBe(6)
   })
 
   it('omite el peso 0 en cualquier posición con valores límite', () => {

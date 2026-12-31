@@ -16,4 +16,6 @@ export const sectores: readonly Sector[] = [
   { id: 'faby', nombre: 'Faby', hex: '#222222', peso: 1 },
   { id: 'monze', nombre: 'Monze', hex: '#222222', peso: 1 },
   { id: 'angel', nombre: 'Ángel', hex: '#222222', peso: 1 },
+  { id: 'dany', nombre: 'Dany', hex: '#222222', peso: 1 },
+  { id: 'nati', nombre: 'Nati', hex: '#222222', peso: 1 },
 ]
